@@ -60,14 +60,4 @@ client.on('messageCreate', async (message) => {
     }
 });
 
-client.on('clientReady', () => {
-    const setWatchingActivity = () => {
-        client.user.setActivity('X posts', { type: ActivityType.Watching });
-    };
-
-    setWatchingActivity();
-
-    setInterval(setWatchingActivity, 3600000);
-});
-
 client.login(process.env.TOKEN);
