@@ -1,63 +1,27 @@
 # FixupX
 
-<div align="center">
+A Discord bot that replaces X and Twitter post links with FixupX links for better embeds. It reposts each matching message through a webhook with the author's display name, avatar, and attachments, then deletes the original once Discord confirms the replacement.
 
-**Automatically replaces X (Twitter) post URLs with FixupX URLs for better embeds.**
+## Discord setup
 
-</div>
+1. [Invite the hosted bot](https://discord.com/oauth2/authorize?client_id=1424834006494478591&permissions=537193472&integration_type=0&scope=bot), or create your own bot in the [Discord Developer Portal](https://discord.com/developers/applications).
+2. For a self-hosted bot, enable **Message Content Intent** under **Bot** and invite it with the `bot` scope.
+3. Grant **View Channel**, **Manage Messages**, and **Manage Webhooks** in each server text or announcement channel where it should run.
 
-## 🚀 Usage
+## Run locally with Docker Desktop
 
-**Add the bot** to your server using the link below:
+Copy `.env.example` to `.env` and set `TOKEN` to your Discord bot token. Start the development stack using the image built from this checkout.
 
-```
-https://discord.com/oauth2/authorize?client_id=1424834006494478591&permissions=537193472&integration_type=0&scope=bot
-```
-
-## 💻 For Developers
-
-### Prerequisites
-
-- Node.js 20 or higher
-- npm or pnpm
-
-### Installation
-
-1. **Clone the repository**
-
-```bash
-git clone https://github.com/nevylish/FixupX-Discord.git
-cd FixupX-Discord
+```sh
+docker compose -f docker-compose.dev.yml up --build
 ```
 
-2. **Install dependencies**
+In a test channel, send a post link from a regular user account. Discord should show the same message with a `fixupx.com` link and remove the original after the repost. The Docker build runs the Rust tests before compiling the release binary. With Rust installed, you can also use `cargo test --locked` and `cargo run --locked`.
 
-```bash
-npm install
-```
+## Deploy a stack with Portainer
 
-3. **Configure environment**
-   Create a `.env` file in the root directory:
+In Portainer, go to **Stacks → Add stack**. Paste `docker-compose.yml` in the **Web editor**, or select **Git repository** and use `docker-compose.yml` as the Compose path. Under **Environment variables**, set `TOKEN` to your Discord bot token, then deploy the stack.
 
-```env
-TOKEN=your_discord_bot_token
-```
+GitHub Actions builds and tests pull requests. On `main`, it publishes the Linux AMD64 image to GHCR under the commit SHA and updates `latest`. Set `FXTWITTER_IMAGE_TAG` in the stack environment to pin a particular published commit. If the GHCR package is private, configure a GHCR registry in Portainer with package read access.
 
-4. **Start the application**
-
-```bash
-node index.js
-```
-
-## 🐳 Docker
-
-### Quick Deployment
-
-The project can be easily deployed using Docker Compose.
-
-```bash
-docker-compose up -d
-```
-
-## Disclaimer
-Not affiliated with FxEmbed projet maintainers. Check out [https://fxembed.com/](https://fxembed.com/).
+This project is independent of the [FxEmbed maintainers](https://fxembed.com/).
