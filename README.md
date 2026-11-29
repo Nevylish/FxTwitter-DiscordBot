@@ -10,24 +10,18 @@ A Discord bot that replaces X and Twitter post links with FixupX links for bette
 
 ## Run locally with Docker Desktop
 
-Copy `.env.example` to `.env` and set `TOKEN` to your Discord bot token. Build and run the local image.
+Copy `.env.example` to `.env` and set `TOKEN` to your Discord bot token. Start the development stack using the image built from this checkout.
 
 ```sh
-docker build -t fxtwitter-discordbot:local .
-docker run --rm --env-file .env fxtwitter-discordbot:local
+docker compose -f docker-compose.dev.yml up --build
 ```
 
 In a test channel, send a post link from a regular user account. Discord should show the same message with a `fixupx.com` link and remove the original after the repost. The Docker build runs the Rust tests before compiling the release binary. With Rust installed, you can also use `cargo test --locked` and `cargo run --locked`.
 
-## Deploy with Docker Compose
+## Deploy a stack with Portainer
 
-With the same `.env` configuration, pull and start the GHCR image.
+In Portainer, go to **Stacks → Add stack**. Paste `docker-compose.yml` in the **Web editor**, or select **Git repository** and use `docker-compose.yml` as the Compose path. Under **Environment variables**, set `TOKEN` to your Discord bot token, then deploy the stack.
 
-```sh
-docker compose pull
-docker compose up -d
-```
-
-GitHub Actions builds and tests pull requests. On `main`, it publishes the Linux AMD64 image to GHCR under the commit SHA and updates `latest`. Set `FXTWITTER_IMAGE_TAG` in `.env` to pin a particular published commit. For a private GHCR package, sign in to `ghcr.io` with an account that has package read access.
+GitHub Actions builds and tests pull requests. On `main`, it publishes the Linux AMD64 image to GHCR under the commit SHA and updates `latest`. Set `FXTWITTER_IMAGE_TAG` in the stack environment to pin a particular published commit. If the GHCR package is private, configure a GHCR registry in Portainer with package read access.
 
 This project is independent of the [FxEmbed maintainers](https://fxembed.com/).

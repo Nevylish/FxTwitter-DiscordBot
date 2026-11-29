@@ -1,0 +1,8 @@
+services:
+  bot:
+    build:
+      context: .
+    image: fxtwitter-discordbot:local
+    pull_policy: build
+    environment:
+      TOKEN: ${TOKEN:?Set TOKEN in .env}

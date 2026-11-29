@@ -2,6 +2,6 @@ services:
   bot:
     image: ghcr.io/nevylish/fxtwitter-discordbot:${FXTWITTER_IMAGE_TAG:-latest}
     platform: linux/amd64
-    container_name: fixupx-bot
     restart: unless-stopped
-    env_file: .env
+    environment:
+      TOKEN: ${TOKEN:?Set TOKEN in the stack environment}
